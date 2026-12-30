@@ -1,0 +1,69 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Manrope", system-ui, sans-serif;
+  --font-sans: "Public Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    color: #000000;
+    scroll-behavior: smooth;
+  }
+
+  html.dark {
+    background-color: #000000;
+    color: #ffffff;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+
+  button, a, input {
+    outline-color: currentColor;
+  }
+}
+
+.nav-gradient-line {
+  position: relative;
+}
+
+.nav-gradient-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  background: linear-gradient(90deg, #2563eb 0%, #000000 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  will-change: transform;
+}
+
+html.dark .nav-gradient-line::after {
+  background: linear-gradient(90deg, #3b82f6 0%, #ffffff 100%);
+}
+
+.nav-gradient-line:hover::after,
+.nav-gradient-line[data-active="true"]::after,
+.nav-gradient-line[data-open="true"]::after {
+  transform: scaleX(1);
+}
+
+.nav-gradient-line:focus-visible::after {
+  transform: scaleX(1);
+}
+
+[role="menu"] .nav-gradient-line::after {
+  bottom: 0;
+}
+
+

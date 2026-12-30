@@ -1,0 +1,6 @@
+{
+  "name": "Overtime Tools",
+  "description": "Free online collection of calculators, utilities, productivity tools, and interactive applications by Metrivox Studios.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
